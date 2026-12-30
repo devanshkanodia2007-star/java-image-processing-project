@@ -1,38 +1,57 @@
+
 ///// importing the needed package
 import java.io.*;
 import java.util.Scanner;
 import java.awt.image.BufferedImage;
 
+// Main class responsible for running the Image Editor
 public class Main {
     public static void main(String[] args) throws IOException {
 
+        // Scanner is used to take input from the user
         Scanner sc = new Scanner(System.in);
 
+        // Creating objects of different classes to access their methods
         ImageManager manager = new ImageManager();
         ImageFilters filters=new ImageFilters();
+        ImageTransformations transformations=new ImageTransformations();
+        ImageAdjustments adjustments=new ImageAdjustments();
 
         System.out.println("=====JAVA IMAGE EDITOR=====");
         System.out.println("Enter the image path");
 
-        String path = sc.nextLine();//inputting the image path
+        String path = sc.nextLine();//taking the image path from the user
 
+        // Loading the image before displaying the menu
         BufferedImage image = manager.loadImage(path);
 
         if(image != null)
         {
             int choice=0;
-            while(choice!=6)
+
+            // Menu keeps running until the user selects Exit
+            while(choice!=15)
             {
             System.out.println("\n =====IMAGE EDITOR MENU=====");
             System.out.println("1. Grayscale");
             System.out.println("2. Invert Colors");
             System.out.println("3. Sepia");
-            System.out.println("4. Vinatge");
+            System.out.println("4. Vintage");
             System.out.println("5. Black and White");
-            System.out.println("6. Exit");
+            System.out.println("6. Rotate 90 Degrees Clockwise");
+            System.out.println("7. Rotate 90 Degrees Anticlockwise");
+            System.out.println("8. Adjust brightness");
+            System.out.println("9. Horizontal Flip");
+            System.out.println("10. Vertical Flip");
+            System.out.println("11. Blur");
+            System.out.println("12. Crop Image");
+            System.out.println("13. Boundary Detection");
+            System.out.println("14. Nebula Glow");
+            System.out.println("15. Exit");
             System.out.println("Enter your choice: ");
             choice=sc.nextInt();
 
+            // Performs the operation based on the user's menu choice
             switch(choice)
             {
                 case 1:
@@ -61,15 +80,71 @@ public class Main {
                     break;
 
                 case 6:
-                    System.out.println("Exiting application...");
+                    image=transformations.rotateClockwise(image);
+                    System.out.println("Image rotated 90 degrees clockwise successfully! ");
                     break;
 
+                case 7:
+                    image=transformations.rotateAnticlockwise(image);
+                    System.out.println("Image rotated 90 degrees Anticlockwise successfully! ");
+                    break;
+                
+                case 8:
+                    System.out.println("Enter the brightness value (-255 to 255): ");
+                    int brightness=sc.nextInt();
+                    image=adjustments.adjustBrightness(image,brightness);
+                    System.out.println("Brightness adjusted successfully! ");
+                    break;
+
+                case 9 :
+                    image=transformations.flipHorizontal(image);
+                    System.out.println("Image Horizontal flipped successfully! ");
+                    break;
+
+                case 10:
+                    image=transformations.flipVertical(image);
+                    System.out.println("Image Vertical flipped successfully! ");
+                    break;
+
+                case 11:
+                    image=filters.blurImage(image);
+                    System.out.println("Image Blurred successfully! ");
+                    break;
+                
+                case 12:
+                    System.out.println("Enter startingX , StartingY,Cropwidth and cropHeight ");
+                    int startX=sc.nextInt();
+                    int startY=sc.nextInt();
+                    int cropW=sc.nextInt();
+                    int cropH=sc.nextInt();
+
+                    // Calling the transformations class to crop the image
+                    image=transformations.cropImage(image,startX,startY,cropW,cropH);
+                    System.out.println("Image cropped successfully !");
+                    break;
+
+                case 13:
+                    image = filters.boundaryDetection(image);
+                    System.out.println("Boundary detection applied successfully!");
+                    break;
+
+                case 14:
+                    image=filters.nebulaGlow(image);
+                    System.out.println("Nebula Glow applied successfully !");
+                    break;
+
+                case 15:
+                    System.out.println("Exiting application...");
+                    break;
+                
                 default:
                     System.out.println("Invalid choice!");
             }//switch case ends
 
             }//while loop ends
         }
+
+        // Closing Scanner after the application finishes
         sc.close();
     }
 }
