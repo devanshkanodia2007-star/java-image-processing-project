@@ -284,80 +284,61 @@ public BufferedImage blurImage(BufferedImage image) {
         return boundaryImage;
     }
 
+// midnight chrome     
+public BufferedImage midnightChrome(BufferedImage image) {
 
-    // NEBULA GLOW EFFECT
-    // Creates a dreamy neon effect using purple shadows and cyan highlights
-    public BufferedImage nebulaGlow(BufferedImage image) {
+    int width = image.getWidth();
+    int height = image.getHeight();
 
-        //getting their dimensions
-        int width = image.getWidth();
-        int height = image.getHeight();
+    BufferedImage result = new BufferedImage(
+        width, height, BufferedImage.TYPE_INT_ARGB
+    );
 
-        // Creating a separate image to store the final effect
-        BufferedImage filteredImage = new BufferedImage(
-            width, height, BufferedImage.TYPE_INT_ARGB
-        );
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
 
-        // Going through every pixel of the original image
-        for (int y = 0; y < height; y++) {
+            int pixel = image.getRGB(x, y);
 
-            for (int x = 0; x < width; x++) {
+            int alpha = (pixel >> 24) & 255;
+            int red = (pixel >> 16) & 255;
+            int green = (pixel >> 8) & 255;
+            int blue = pixel & 255;
 
-                Color color = new Color(image.getRGB(x, y), true);
+            // Calculate brightness
+            int brightness = (red + green + blue) / 3;
 
-                int red = color.getRed();
-                int green = color.getGreen();
-                int blue = color.getBlue();
-                int alpha = color.getAlpha();
+            // Increase contrast
+            red = (int) ((red - 128) * 1.3 + 128);
+            green = (int) ((green - 128) * 1.3 + 128);
+            blue = (int) ((blue - 128) * 1.3 + 128);
 
-                // Finding how bright the current pixel is so that we can decide where to add purple and where to add cyan to create that glow
-                double brightness = 0.299 * red
-                                  + 0.587 * green
-                                  + 0.114 * blue;
+            // Add a cool metallic-blue tone
+            blue += 20;
+            green += 8;
 
-                // Converting brightness into a value between 0 and 1
-                double light = brightness / 255.0;
-
-                // Dark pixels receive more purple, while bright pixels receive more cyan
-                // because when light is 1 shadow is 0 and vice versa
-                double shadow = 1.0 - light;
-                double highlight = light;
-
-                // Increasing contrast to make the image look more cinematic
-                // 128 is our midpoint
-                red = (int)((red - 128) * 1.12 + 128);
-                green = (int)((green - 128) * 1.12 + 128);
-                blue = (int)((blue - 128) * 1.12 + 128);
-
-                // Keeping RGB values within the valid range
-                red = Math.max(0, Math.min(255, red));
-                green = Math.max(0, Math.min(255, green));
-                blue = Math.max(0, Math.min(255, blue));
-
-                // Adding purple tones to darker areas
-                //purple is a combination of red and blue
-                red += (int)(25 * shadow);
-                blue += (int)(40 * shadow);
-
-                // Adding cyan tones to brighter areas
-                //cyan is a combination of green and blue
-                green += (int)(25 * highlight);
-                blue += (int)(35 * highlight);
-
-                // Making sure the final colour values stay between 0 and 255
-                red = Math.max(0, Math.min(255, red));
-                green = Math.max(0, Math.min(255, green));
-                blue = Math.max(0, Math.min(255, blue));
-
-                // Creating the final pixel while preserving transparency
-                Color newColor = new Color(red, green, blue, alpha);
-
-                filteredImage.setRGB(x, y, newColor.getRGB());
+            // Darken shadows slightly
+            if (brightness < 128) {
+                red -= 15;
+                green -= 15;
+                blue -= 5;
             }
-        }
 
-        return filteredImage;
+            // Keep RGB values between 0 and 255
+            red = Math.max(0, Math.min(255, red));
+            green = Math.max(0, Math.min(255, green));
+            blue = Math.max(0, Math.min(255, blue));
+
+            int newPixel = (alpha << 24) |
+                           (red << 16) |
+                           (green << 8) |
+                           blue;
+
+            result.setRGB(x, y, newPixel);
+        }
     }
+
+    return result;
+}
 
 
 }

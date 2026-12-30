@@ -16,6 +16,8 @@ public class Main {
         ImageFilters filters=new ImageFilters();
         ImageTransformations transformations=new ImageTransformations();
         ImageAdjustments adjustments=new ImageAdjustments();
+        ImagePreview preview=new ImagePreview();
+        ImageExporter exporter=new ImageExporter();
 
         System.out.println("=====JAVA IMAGE EDITOR=====");
         System.out.println("Enter the image path");
@@ -30,7 +32,7 @@ public class Main {
             int choice=0;
 
             // Menu keeps running until the user selects Exit
-            while(choice!=15)
+            while(choice!=16)
             {
             System.out.println("\n =====IMAGE EDITOR MENU=====");
             System.out.println("1. Grayscale");
@@ -46,47 +48,55 @@ public class Main {
             System.out.println("11. Blur");
             System.out.println("12. Crop Image");
             System.out.println("13. Boundary Detection");
-            System.out.println("14. Nebula Glow");
-            System.out.println("15. Exit");
+            System.out.println("14. Midnight Chrome");
+            System.out.println("15. Save Processed Image");
+            System.out.println("16. Exit");
             System.out.println("Enter your choice: ");
             choice=sc.nextInt();
-
+        
             // Performs the operation based on the user's menu choice
             switch(choice)
             {
                 case 1:
                     image=filters.grayscale(image);
                     System.out.println("Grayscale applied successfully!");
+                    preview.showPreview(image);
                     break;
 
                 case 2:
                     image=filters.invertColors(image);
                     System.out.println("Invert Colors applied successfully!");
+                     preview.showPreview(image);
                     break;
 
                 case 3:
                     image=filters.sepia(image);
                     System.out.println("Sepia applied successfully!");
+                     preview.showPreview(image);
                     break;
 
                 case 4:
                     image=filters.vintage(image);
                     System.out.println("Vintage applied successfully!");
+                     preview.showPreview(image);
                     break;
 
                 case 5:
                     image=filters.black_and_white(image);
                     System.out.println("Black & White applied successfully! ");
+                     preview.showPreview(image);
                     break;
 
                 case 6:
                     image=transformations.rotateClockwise(image);
                     System.out.println("Image rotated 90 degrees clockwise successfully! ");
+                     preview.showPreview(image);
                     break;
 
                 case 7:
                     image=transformations.rotateAnticlockwise(image);
                     System.out.println("Image rotated 90 degrees Anticlockwise successfully! ");
+                     preview.showPreview(image);
                     break;
                 
                 case 8:
@@ -94,21 +104,25 @@ public class Main {
                     int brightness=sc.nextInt();
                     image=adjustments.adjustBrightness(image,brightness);
                     System.out.println("Brightness adjusted successfully! ");
+                     preview.showPreview(image);
                     break;
 
                 case 9 :
                     image=transformations.flipHorizontal(image);
                     System.out.println("Image Horizontal flipped successfully! ");
+                     preview.showPreview(image);
                     break;
 
                 case 10:
                     image=transformations.flipVertical(image);
                     System.out.println("Image Vertical flipped successfully! ");
+                     preview.showPreview(image);
                     break;
 
                 case 11:
                     image=filters.blurImage(image);
                     System.out.println("Image Blurred successfully! ");
+                     preview.showPreview(image);
                     break;
                 
                 case 12:
@@ -121,19 +135,27 @@ public class Main {
                     // Calling the transformations class to crop the image
                     image=transformations.cropImage(image,startX,startY,cropW,cropH);
                     System.out.println("Image cropped successfully !");
+                     preview.showPreview(image);
                     break;
 
                 case 13:
                     image = filters.boundaryDetection(image);
                     System.out.println("Boundary detection applied successfully!");
+                     preview.showPreview(image);
                     break;
 
                 case 14:
-                    image=filters.nebulaGlow(image);
-                    System.out.println("Nebula Glow applied successfully !");
+                    image=filters.midnightChrome(image);
+                    System.out.println("Midnight Chrome applied successfully !");
+                     preview.showPreview(image);
                     break;
 
                 case 15:
+                    sc.nextLine();
+                    exporter.saveImage(image, path, sc);
+                    break;
+
+                case 16:
                     System.out.println("Exiting application...");
                     break;
                 
