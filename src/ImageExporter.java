@@ -10,6 +10,12 @@ public class ImageExporter {
     public void saveImage(BufferedImage image, String originalPath,
                           Scanner sc) throws IOException {
 
+
+                     if(image==null)
+        {
+            System.out.println("no image is loaded!");
+            return;
+        }
         // Get the original image folder
         File originalFile = new File(originalPath);
         File folder = originalFile.getParentFile();

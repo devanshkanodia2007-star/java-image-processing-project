@@ -59,42 +59,49 @@ public class Main {
             {
                 case 1:
                     image=filters.grayscale(image);
+                      manager.updateImage(image);
                     System.out.println("Grayscale applied successfully!");
                     preview.showPreview(image);
                     break;
 
                 case 2:
                     image=filters.invertColors(image);
+                      manager.updateImage(image);
                     System.out.println("Invert Colors applied successfully!");
                      preview.showPreview(image);
                     break;
 
                 case 3:
                     image=filters.sepia(image);
+                      manager.updateImage(image);
                     System.out.println("Sepia applied successfully!");
                      preview.showPreview(image);
                     break;
 
                 case 4:
                     image=filters.vintage(image);
+                      manager.updateImage(image);
                     System.out.println("Vintage applied successfully!");
                      preview.showPreview(image);
                     break;
 
                 case 5:
                     image=filters.black_and_white(image);
+                      manager.updateImage(image);
                     System.out.println("Black & White applied successfully! ");
                      preview.showPreview(image);
                     break;
 
                 case 6:
                     image=transformations.rotateClockwise(image);
+                      manager.updateImage(image);
                     System.out.println("Image rotated 90 degrees clockwise successfully! ");
                      preview.showPreview(image);
                     break;
 
                 case 7:
                     image=transformations.rotateAnticlockwise(image);
+                      manager.updateImage(image);
                     System.out.println("Image rotated 90 degrees Anticlockwise successfully! ");
                      preview.showPreview(image);
                     break;
@@ -102,30 +109,40 @@ public class Main {
                 case 8:
                     System.out.println("Enter the brightness value (-255 to 255): ");
                     int brightness=sc.nextInt();
+                    if(brightness< -255 || brightness>255)
+                    {
+                        System.out.println("Invalid brightness value|Enter a value in range(-255,255)");
+                        break;
+                    }
                     image=adjustments.adjustBrightness(image,brightness);
+                      manager.updateImage(image);
                     System.out.println("Brightness adjusted successfully! ");
                      preview.showPreview(image);
                     break;
 
                 case 9 :
                     image=transformations.flipHorizontal(image);
+                      manager.updateImage(image);
                     System.out.println("Image Horizontal flipped successfully! ");
                      preview.showPreview(image);
                     break;
 
                 case 10:
                     image=transformations.flipVertical(image);
+                      manager.updateImage(image);
                     System.out.println("Image Vertical flipped successfully! ");
                      preview.showPreview(image);
                     break;
 
                 case 11:
                     image=filters.blurImage(image);
+                      manager.updateImage(image);
                     System.out.println("Image Blurred successfully! ");
                      preview.showPreview(image);
                     break;
                 
                 case 12:
+
                     System.out.println("Enter startingX , StartingY,Cropwidth and cropHeight ");
                     int startX=sc.nextInt();
                     int startY=sc.nextInt();
@@ -133,19 +150,28 @@ public class Main {
                     int cropH=sc.nextInt();
 
                     // Calling the transformations class to crop the image
+                    try{
                     image=transformations.cropImage(image,startX,startY,cropW,cropH);
+                      manager.updateImage(image);
                     System.out.println("Image cropped successfully !");
                      preview.showPreview(image);
+                    }
+                    catch(IllegalArgumentException e)
+                    {
+                        System.out.println(e.getMessage());
+                    }
                     break;
 
                 case 13:
                     image = filters.boundaryDetection(image);
+                      manager.updateImage(image);
                     System.out.println("Boundary detection applied successfully!");
                      preview.showPreview(image);
                     break;
 
                 case 14:
                     image=filters.midnightChrome(image);
+                      manager.updateImage(image);
                     System.out.println("Midnight Chrome applied successfully !");
                      preview.showPreview(image);
                     break;

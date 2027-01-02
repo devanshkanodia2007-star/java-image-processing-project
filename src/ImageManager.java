@@ -15,8 +15,20 @@ public class ImageManager {
     public BufferedImage loadImage(String path) throws IOException//bufferedImage is the return type
     {
         File file = new File(path);// file is the File object
-        image = ImageIO.read(file);//reads the image
 
+        if(!file.exists())//if file doesnt exists inforns the user
+        {
+            System.out.println("File not found!");
+            return null;
+        }
+        
+        if(!file.isFile())//if file is not file then  informs the user
+        {
+            System.out.println("Please enter a valid file path! ");
+            return null;
+        }
+
+        image = ImageIO.read(file);//reads the image
         if(image == null)//checking the image
         {
             System.out.println("Invalid image format!");
@@ -28,6 +40,11 @@ public class ImageManager {
 
         System.out.println("Image loaded successfully !");
         return image;
+    }
+    public void updateImage(BufferedImage image){
+        this.image=image;
+        this.width=image.getWidth();
+        this.height=image.getHeight();
     }
 
     public int getWidth()//Returns image width

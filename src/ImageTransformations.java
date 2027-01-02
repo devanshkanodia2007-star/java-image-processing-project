@@ -5,6 +5,10 @@ public class ImageTransformations {
     // Rotates the image 90 degrees clockwise by changing the position of each pixel
     public BufferedImage rotateClockwise(BufferedImage image) {
 
+         if(image==null)
+        {
+            throw new IllegalArgumentException("NO image is loaded!");
+        }
         // Getting the dimensions of the original image
         int width = image.getWidth();
         int height = image.getHeight();
@@ -35,6 +39,10 @@ public class ImageTransformations {
     // Rotates the image 90 degrees anticlockwise by changing the position of each pixel
     public BufferedImage rotateAnticlockwise(BufferedImage image) {
 
+         if(image==null)
+        {
+            throw new IllegalArgumentException("NO image is loaded!");
+        }
         // Getting the dimensions of the original image
         int width = image.getWidth();
         int height = image.getHeight();
@@ -63,6 +71,10 @@ public class ImageTransformations {
 
     // Flips the image horizontally, making the left side appear on the right
     public BufferedImage flipHorizontal(BufferedImage image) {
+         if(image==null)
+        {
+            throw new IllegalArgumentException("NO image is loaded!");
+        }
 
         int width = image.getWidth();
         int height = image.getHeight();
@@ -92,6 +104,11 @@ public class ImageTransformations {
     // Flips the image vertically, making the top side appear at the bottom
     public BufferedImage flipVertical(BufferedImage image) {
 
+         if(image==null)
+        {
+            throw new IllegalArgumentException("NO image is loaded!");
+        }
+       
         int width = image.getWidth();
         int height = image.getHeight();
 
@@ -126,6 +143,11 @@ public class ImageTransformations {
         int cropW,
         int cropH
     ) {
+
+         if(image==null)
+        {
+            throw new IllegalArgumentException("NO image is loaded!");
+        }
 
         int width = image.getWidth();
         int height = image.getHeight();
